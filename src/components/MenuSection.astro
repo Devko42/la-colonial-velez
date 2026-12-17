@@ -1,0 +1,275 @@
+---
+import { highlightedDishes, menuCategories, formatCOP } from "../data/menu";
+---
+
+<section id="menu" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+    <p class="text-amber-400 text-xs uppercase tracking-[0.25em] mb-3">Nuestra Carta Oficial</p>
+    <h2 class="text-3xl sm:text-4xl font-semibold text-white mb-4">
+      Sabores pensados para disfrutar sin afán
+    </h2>
+    <p class="text-neutral-400 text-sm sm:text-base">
+      Agrega todos los platos y bebidas que quieras a tu pedido y envíalo en un solo mensaje por WhatsApp.
+    </p>
+  </div>
+
+  <!-- Favoritos visuales con animación escalonada -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+    {highlightedDishes.map((dish, index) => (
+      <article
+        style={`transition-delay: ${(index % 3) * 90}ms;`}
+        class="reveal group rounded-2xl overflow-hidden bg-neutral-900/70 border border-white/10 hover:border-amber-500/40 transition-all duration-300 flex flex-col"
+      >
+        <div class="relative h-52 overflow-hidden">
+          <img
+            src={dish.img}
+            alt={dish.name}
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-neutral-950/80 text-amber-300 backdrop-blur-sm border border-amber-400/20">
+            {dish.category}
+          </span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="text-lg font-semibold text-white">{dish.name}</h3>
+              <span class="text-amber-400 font-semibold text-sm whitespace-nowrap">{dish.priceDisplay}</span>
+            </div>
+            <p class="text-neutral-400 text-sm leading-relaxed">{dish.desc}</p>
+          </div>
+          <button
+            type="button"
+            data-add-to-cart
+            data-item-id={dish.id}
+            data-item-name={dish.name}
+            data-item-price={dish.price}
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500 hover:text-neutral-950 text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>+ Agregar al pedido</span>
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Carta completa interactiva -->
+  <div id="carta-completa" class="rounded-3xl p-6 sm:p-10 bg-neutral-900/50 border border-white/10 backdrop-blur-md">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-semibold text-white">Carta Completa</h3>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+          Elige varios platos y bebidas con el botón <strong class="text-amber-300">+ Agregar</strong> y revisa tu pedido al final
+        </p>
+      </div>
+      <div class="relative w-full md:w-72">
+        <input
+          id="menu-search"
+          type="search"
+          placeholder="Buscar burger, pizza, limonada..."
+          class="w-full px-4 py-2.5 rounded-full bg-neutral-950/90 border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400"
+        />
+      </div>
+    </div>
+
+    <!-- Pestañas principales -->
+    <div class="flex flex-wrap gap-2.5 mb-8" id="group-tabs">
+      <button data-group="principal" class="group-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-amber-500 text-neutral-950 transition-all cursor-pointer">
+        Menú Principal
+      </button>
+      <button data-group="brunch" class="group-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 text-neutral-300 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer">
+        Brunch & Desayunos (8–11 a.m.)
+      </button>
+      <button data-group="postres" class="group-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 text-neutral-300 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer">
+        Postres & Helados
+      </button>
+      <button data-group="bebidas" class="group-tab px-5 py-2.5 rounded-full text-sm font-medium bg-white/5 text-neutral-300 border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer">
+        Bebidas & Cócteles
+      </button>
+    </div>
+
+    <!-- Categorías del menú -->
+    <div class="space-y-10" id="menu-categories">
+      {menuCategories.map((cat) => (
+        <div
+          class={`menu-category ${cat.group === "principal" ? "" : "hidden"}`}
+          data-group={cat.group}
+          data-category-title={cat.title.toLowerCase()}
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-5 border-b border-amber-500/30">
+            <h4 class="text-xl sm:text-2xl font-semibold text-amber-400 font-serif-editorial">
+              {cat.title}
+            </h4>
+            {cat.note && (
+              <span class="text-xs text-neutral-400 italic">{cat.note}</span>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cat.items.map((item, idx) => (
+              <div
+                data-search={`${item.name} ${item.desc ?? ""} ${cat.title}`.toLowerCase()}
+                style={`transition-delay: ${(idx % 2) * 70}ms;`}
+                class="reveal menu-item flex flex-col justify-between p-4 rounded-xl bg-neutral-950/60 border border-white/5 hover:border-amber-400/35 hover:bg-neutral-950 transition-all"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <span class="font-medium text-white">
+                      {item.name}
+                      {item.featured && (
+                        <span class="ml-1.5 inline-block text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 align-middle">
+                          ★ Recomendado
+                        </span>
+                      )}
+                    </span>
+                    <span class="text-amber-400 font-semibold text-sm whitespace-nowrap">
+                      {item.priceDisplay}
+                    </span>
+                  </div>
+                  {item.desc && (
+                    <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed mt-2">
+                      {item.desc}
+                    </p>
+                  )}
+                </div>
+
+                <!-- Botones de agregar al pedido -->
+                <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-end gap-2">
+                  {item.variants ? (
+                    item.variants.map((variant, vIdx) => (
+                      <button
+                        type="button"
+                        data-add-to-cart
+                        data-item-id={`${item.id}-v${vIdx}`}
+                        data-item-name={`${item.name} (${variant.label})`}
+                        data-item-price={variant.price}
+                        class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 hover:bg-amber-500 hover:text-neutral-950 text-xs font-semibold transition-all cursor-pointer"
+                      >
+                        + {variant.label} ({formatCOP(variant.price)})
+                      </button>
+                    ))
+                  ) : (
+                    <button
+                      type="button"
+                      data-add-to-cart
+                      data-item-id={item.id}
+                      data-item-name={item.name}
+                      data-item-price={item.price ?? 0}
+                      class="px-3.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 hover:bg-amber-500 hover:text-neutral-950 text-xs font-semibold transition-all cursor-pointer"
+                    >
+                      + Agregar
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p id="no-results" class="hidden text-center text-neutral-400 py-8 text-sm">
+      No encontramos platos que coincidan con tu búsqueda.
+    </p>
+  </div>
+
+  <!-- Banner de Experiencia / Eventos -->
+  <div id="experiencia" class="reveal mt-20 rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-amber-500/15 via-neutral-900 to-neutral-900 border border-amber-500/20 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="max-w-xl">
+      <span class="text-amber-400 text-xs uppercase tracking-[0.25em]">Eventos & Tradición</span>
+      <h3 class="text-2xl sm:text-3xl font-semibold text-white mt-2 mb-3">
+        Noches de música en vivo y celebraciones especiales
+      </h3>
+      <p class="text-neutral-300 text-sm sm:text-base">
+        Acompañamos las tradiciones de Vélez con noches de vallenato, rancheras, cumpleaños y eventos privados.
+        Reserva con anticipación para asegurar la mejor mesa.
+      </p>
+    </div>
+    <a
+      href="https://www.instagram.com/lacolonialvelez/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 px-6 py-3.5 rounded-full bg-white text-neutral-950 font-semibold hover:bg-amber-400 transition-colors"
+    >
+      Ver eventos en Instagram
+    </a>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".group-tab");
+  const categories = document.querySelectorAll<HTMLElement>(".menu-category");
+  const searchInput = document.getElementById("menu-search") as HTMLInputElement | null;
+  const noResults = document.getElementById("no-results");
+
+  let activeGroup = "principal";
+
+  // Animación de aparición al hacer scroll (IntersectionObserver)
+  const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -30px 0px",
+    }
+  );
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+
+  function applyFilter() {
+    const query = (searchInput?.value ?? "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    categories.forEach((cat) => {
+      const matchesGroup = query.length > 0 || cat.dataset.group === activeGroup;
+      const items = cat.querySelectorAll<HTMLElement>(".menu-item");
+      let catVisibleItems = 0;
+
+      items.forEach((item) => {
+        const text = item.dataset.search ?? "";
+        const showItem = matchesGroup && (query.length === 0 || text.includes(query));
+        item.classList.toggle("hidden", !showItem);
+        if (showItem) {
+          catVisibleItems++;
+          // Si viene de búsqueda o cambio de pestaña, asegura observación
+          if (!item.classList.contains("is-visible")) {
+            revealObserver.observe(item);
+          }
+        }
+      });
+
+      const showCat = catVisibleItems > 0;
+      cat.classList.toggle("hidden", !showCat);
+      if (showCat) visibleCount += catVisibleItems;
+    });
+
+    noResults?.classList.toggle("hidden", visibleCount > 0);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeGroup = tab.dataset.group ?? "principal";
+      if (searchInput) searchInput.value = "";
+
+      tabs.forEach((t) => {
+        t.classList.remove("bg-amber-500", "text-neutral-950", "font-semibold");
+        t.classList.add("bg-white/5", "text-neutral-300", "border", "border-white/10", "font-medium");
+      });
+
+      tab.classList.add("bg-amber-500", "text-neutral-950", "font-semibold");
+      tab.classList.remove("bg-white/5", "text-neutral-300", "border", "border-white/10", "font-medium");
+
+      applyFilter();
+    });
+  });
+
+  searchInput?.addEventListener("input", applyFilter);
+</script>

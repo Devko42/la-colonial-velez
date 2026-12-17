@@ -1,0 +1,71 @@
+---
+const heroBg =
+  "/images/fondo.jpg";
+---
+
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center pt-20 overflow-hidden"
+>
+  <div
+    class="absolute inset-0 bg-cover bg-center md:bg-fixed scale-105"
+    style={`background-image: url('${heroBg}');`}
+  ></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/85 via-neutral-950/70 to-neutral-950"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs uppercase tracking-[0.2em] mb-6 backdrop-blur-sm">
+        • Tu lugar favorito en Vélez •
+      </span>
+
+      <h1 class="text-4xl sm:text-6xl font-semibold text-white leading-tight mb-6">
+        Donde cada bocado <span class="text-amber-400 italic">cuenta una historia</span>
+      </h1>
+
+      <p class="text-neutral-300 text-base sm:text-lg leading-relaxed mb-8">
+        Desayunos y brunch desde las 8:00 a.m., burgers artesanales, carnes a la parrilla, pastas,
+        waffles y pizzas de masa madre en horno de piedra frente al Parque Principal de Vélez.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a
+          href="#carta-completa"
+          class="px-7 py-3.5 rounded-full bg-amber-500 text-neutral-950 font-semibold hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20"
+        >
+          Armar mi pedido
+        </a>
+        <a
+          href="#reservas"
+          class="px-7 py-3.5 rounded-full bg-white/10 border border-white/20 text-white font-medium hover:bg-white/20 backdrop-blur-md transition-all"
+        >
+          Reservar una mesa
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+      <div class="flex items-start gap-3">
+        <span class="text-amber-400 text-xl" aria-hidden="true">📍</span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-neutral-400">Ubicación</p>
+          <p class="text-sm text-white font-medium">Calle 10 # 2-88, Parque Principal</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="text-amber-400 text-xl" aria-hidden="true">🕒</span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-neutral-400">Horarios</p>
+          <p class="text-sm text-white font-medium">Brunch 8–11 a.m. · Pizza desde 5 p.m.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="text-amber-400 text-xl" aria-hidden="true">🍽️</span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-neutral-400">Domicilios & Reservas</p>
+          <p class="text-sm text-white font-medium">WhatsApp 310 850 0999</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
