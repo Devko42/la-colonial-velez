@@ -323,13 +323,13 @@ export const menuCategories: MenuCategory[] = [
   },
   {
     id: "helados",
-    title: "Helados Don Arándano",
+    title: "Helados Con Arándano",
     group: "postres",
     note: "Paletas artesanales · Consulta disponibilidad de sabores",
     items: [
       {
         id: "helado-don-arandano",
-        name: "Paleta Helados Don Arándano",
+        name: "Paleta Helados Con Arándano",
         price: 0,
         priceDisplay: "Consultar",
         desc: "Arándanos en Agua · Arándanos en Leche · Arequipe con arándanos · Chocolate con arándanos · Guanábana con arándanos · Maracuyá con arándanos · Oreo · Fresas con Crema · Limonada de Coco · Limonada de Hierbabuena · Bocadillo con queso.",
