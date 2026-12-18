@@ -120,7 +120,17 @@ const { category } = Astro.props;
       No encontramos platos con ese nombre en esta sección.
     </p>
   </main>
-
+<!-- Botón flotante para volver (arriba a la derecha, simétrico con ☰ Carta) -->
+  <a
+    href="/#carta-completa"
+    aria-label="Volver a las categorías de la carta"
+    class="fixed top-24 right-3 sm:right-6 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 border border-amber-500/30 text-amber-300 hover:bg-amber-500 hover:text-neutral-950 font-semibold text-xs uppercase tracking-wide shadow-xl backdrop-blur-md transition-all"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    <span>Volver</span>
+  </a>
   <Footer />
   <CartDrawer />
   <WhatsAppFloat />
